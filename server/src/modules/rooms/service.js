@@ -2,14 +2,12 @@ import { AppError } from '../../shared/errors.js';
 import { fail, asText, asInt } from '../../shared/validate.js';
 import * as repo from './repo.js';
 
-// ═══════════════════════════════════════════════════════════════════
-// TODO(день 5): передай фильтры в repo.findAll({ q, capacity, floor }).
-// q - необязательная строка (trim, <=100 символов);
-// capacity и floor - если пришли, провалидируй asInt(..., { min: 0 }).
-// Невалидные числа -> 400 (проверит stage4: capacity=abc).
-// ═══════════════════════════════════════════════════════════════════
-export async function list(filters) {
-  return repo.findAll();
+export async function list({ q, capacity, floor } = {}) {
+  return repo.findAll({
+    q: q === undefined ? undefined : asText(q, 'q', { min: 0, max: 100 }),
+    capacity: capacity === undefined ? undefined : asInt(capacity, 'capacity', { min: 0 }),
+    floor: floor === undefined ? undefined : asInt(floor, 'floor', { min: 0 }),
+  });
 }
 
 export async function getById(id) {

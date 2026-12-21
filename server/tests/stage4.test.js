@@ -30,6 +30,12 @@ test('q + capacity=10 -> только Beta', async () => {
   assert.deepEqual(r.data.map((x) => x.id), [beta.id]);
 });
 
+test('q + capacity=4 -> Alpha и Beta', async () => {
+  const r = await search(`q=${runId}&capacity=4`);
+  assert.equal(r.status, 200);
+  assert.deepEqual(r.data.map((x) => x.id), [alpha.id, beta.id]);
+});
+
 test('q + floor=3 -> только Beta', async () => {
   const r = await search(`q=${runId}&floor=3`);
   assert.deepEqual(r.data.map((x) => x.id), [beta.id]);
