@@ -4,11 +4,11 @@
 // поэтому тесты "фото" в stage1 красные.
 //
 // Шаги:
-//   1. import multer from 'multer';
-//      import { randomUUID } from 'node:crypto';
-//      import path from 'node:path';
-//      import { config } from '../config.js';
-//      import { AppError } from '../errors.js';
+import multer from 'multer';
+import { randomUUID } from 'node:crypto';
+import path from 'node:path';
+import { config } from '../config.js';
+import { AppError } from '../errors.js';
 //   2. storage = multer.diskStorage({
 //        destination: (req, file, cb) => cb(null, config.uploadDir),
 //        filename: имя генерируем САМИ (клиентскому не доверяем!):
@@ -24,12 +24,7 @@
 // Лимит размера multer бросает MulterError - errorHandler уже умеет
 // превращать его в 400 (смотри errors.js).
 // ═══════════════════════════════════════════════════════════════════
-export const uploadRoomPhoto = (req, res, next) => {
-  next(); // <- заглушка: ничего не парсим (день 2)
-};
-
-
-// МЕСТО ХРАНЕНИЕ И РАСШИРЕНИЯ
+// МЕСТО, ГДЕ МЫ ХРАНИМ И РАСШИРЯЕМ
 const storage = multer.diskStorage({
   destination:(req,file,cb)=>{
     cb(null, config.uploadDir)
@@ -45,7 +40,7 @@ const storage = multer.diskStorage({
   }
 })
 
-// ФИЛЬТРАЦИЯ ПО ТИПАМ ФАЙЛОВ
+// ФИЛЬТР ПО ТИПАМ ФАЙЛОВ
 const fileFilter = (req, file, cb) => {
   const allowedMimeTypes = ['image/jpeg', 'image/png', 'image/webp']
   
