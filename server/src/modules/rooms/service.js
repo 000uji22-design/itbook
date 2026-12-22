@@ -3,11 +3,24 @@ import { fail, asText, asInt } from '../../shared/validate.js';
 import * as repo from './repo.js';
 
 export async function list({ q, capacity, floor } = {}) {
-  return repo.findAll({
-    q: q === undefined ? undefined : asText(q, 'q', { min: 0, max: 100 }),
-    capacity: capacity === undefined ? undefined : asInt(capacity, 'capacity', { min: 0 }),
-    floor: floor === undefined ? undefined : asInt(floor, 'floor', { min: 0 }),
-  });
+  const result ={}
+
+  if(filters.q!==undefined){
+    const q = String(filters.q).trim().slice(0,100)
+    if(q){
+      result.q=q
+    }
+  }
+
+  if(filters.capacity!==undefined){
+    result.capacity=asInt(filters.capacity,"capacity",{min:0})
+  }
+
+  if(filters.floor!==undefined){
+    result.floor=asInt(filters.floor,"floor",{min:0})
+  }
+
+  return repo.findAll(result);
 }
 
 export async function getById(id) {
